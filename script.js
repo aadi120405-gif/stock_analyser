@@ -286,3 +286,52 @@ function showAnalysis(results) {
 
     container.appendChild(table);
 }
+
+function showBestStockExplanation(results) {
+    let container = document.getElementById("bestStockBox");
+
+    let best = results.reduce((a, b) => (b.sharpe > a.sharpe ? b : a));
+
+    let html = `<h3>Best Stock: ${best.stock}</h3><ul>`;
+    let hasReason = false;
+
+    results.forEach(r => {
+        if (r.stock !== best.stock) {
+
+            if (best.sharpe > r.sharpe) {
+                html += `<li>Higher Sharpe Ratio than ${r.stock}</li>`;
+                hasReason = true;
+            } else {
+                html += `<li>Comparable Sharpe Ratio with ${r.stock}</li>`;
+                hasReason = true;
+            }
+
+            if (best.std < r.std) {
+                html += `<li>Lower risk (Std Dev) than ${r.stock}</li>`;
+                hasReason = true;
+            } else {
+                html += `<li>Similar risk level as ${r.stock}</li>`;
+                hasReason = true;
+            }
+
+            if (best.probLoss < r.probLoss) {
+                html += `<li>Lower probability of loss than ${r.stock}</li>`;
+                hasReason = true;
+            }
+
+            if (best.mean > r.mean) {
+                html += `<li>Higher average return than ${r.stock}</li>`;
+                hasReason = true;
+            }
+        }
+    });
+
+    // ✅ fallback (VERY IMPORTANT)
+    if (!hasReason) {
+        html += `<li>Overall better performance based on combined metrics</li>`;
+    }
+
+    html += "</ul>";
+
+    container.innerHTML = html;
+}
