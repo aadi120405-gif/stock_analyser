@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Input</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Top buttons -->
+<div class="top-buttons">
+    <button onclick="goBack()">⬅ Back</button>
+    <button onclick="goHome()">🏠 Home</button>
+</div>
+
+<!-- Main content -->
+<div class="container">
+    <h1>Stock Comparison</h1>
+
+    <p>How many stocks do you want to compare?</p>
+
+    <input type="number" id="stockCount" min="1" max="10">
+
+    <button onclick="generateInputs()">Enter Stocks</button>
+
+    <!-- Dynamic inputs will appear here -->
+    <div id="stockInputs"></div>
+
+    <!-- Observation type -->
+    <div id="extraOptions" style="display:none;">
+        <h3>Observation Type</h3>
+
+        <select id="obsType">
+            <option value="hourly">Hourly</option>
+            <option value="daily">Daily</option>
+        </select>
+
+        <br><br>
+        <button onclick="submitData()">Submit</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Graph</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="top-buttons">
+    <button onclick="goBack()">⬅ Back</button>
+    <button onclick="goHome()">🏠 Home</button>
+</div>
+
+<div class="container">
+
+    <h1>Stock Graph</h1>
+
+    <select id="stockSelect" onchange="drawGraph()"></select>
+
+    <div class="graph-box">
+        <canvas id="myChart"></canvas>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

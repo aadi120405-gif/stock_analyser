@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Observations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Top buttons -->
+<div class="top-buttons">
+    <button onclick="goBack()">⬅ Back</button>
+    <button onclick="goHome()">🏠 Home</button>
+</div>
+
+<!-- Main container -->
+<div class="container">
+    <h1>Enter Observation Data</h1>
+
+    <p>Number of Observations</p>
+
+    <input type="number" id="obsCount" min="1">
+
+    <button onclick="goToData()">Next</button>
+
+    <!-- Table will appear here -->
+    <div id="tableContainer"></div>
+
+    <br>
+
+    <!-- Analyze button -->
+    <button onclick="analyzeData()" id="analyzeBtn" style="display:none;">
+        Analyze
+    </button>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
